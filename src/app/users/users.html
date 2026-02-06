@@ -1,0 +1,15 @@
+<form [formGroup]="formGroup">
+    <input placeholder="Enter todo content"
+        formControlName="content" />
+    <button (click)="createTodo()">Create todo</button>
+    @for(todo of readAllTodos(); track todo) {
+        <div class ='todo-item'>
+            <input type="checkbox" 
+                formControlName="completed"
+                (change)="changeCompletionStatus(todo.id)">
+            <p>{{todo.content}}</p>
+        </div>
+    }@empty {
+        <p>No todos yet</p>
+    }
+</form>
